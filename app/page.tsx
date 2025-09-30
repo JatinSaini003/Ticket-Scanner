@@ -108,9 +108,10 @@ export default function QRScannerPage() {
       <div className="mx-auto max-w-md space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Scan className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold text-foreground">Ticket Scanner</h1>
+          <div className="flex flex-col items-center justify-center gap-2 mb-4">
+            {/* <Scan className="h-8 w-8 text-primary" /> */}
+            <img src="/peerhub-small-logo.png" alt="Peerhub logo" className="h-10 w-10" />
+            <h1 className="text-2xl font-bold text-foreground "> <span className="text-[#FF6B00] text-3xl ">PeerHub </span> Ticket Scanner</h1>
           </div>
           <p className="text-muted-foreground text-sm">Scan QR code tickets for verification</p>
         </div>
@@ -145,12 +146,12 @@ export default function QRScannerPage() {
               {isScanning ? (
                 <div className="space-y-4">
                   <QRScanner onResult={handleScanResult} onError={setError} />
-                  <Button variant="outline" onClick={() => setIsScanning(false)} className="w-full">
+                  <Button variant="outline" onClick={() => setIsScanning(false)} className="w-full cursor-pointer">
                     Stop Scanning
                   </Button>
                 </div>
               ) : (
-                <Button onClick={startScanning} className="w-full h-12" size="lg">
+                <Button onClick={startScanning} className="w-full h-12 cursor-pointer" size="lg">
                   <Camera className="mr-2 h-5 w-5" />
                   Start Scanning
                 </Button>
